@@ -30,11 +30,18 @@ class DataLoader:
         with open(path, 'r', encoding='utf-8') as f:
             return json.load(f)
 
+    def load_audio_files(self):
+        audio_dir = os.path.join(self.data_dir, "audio")
+        if os.path.exists(audio_dir):
+            return os.listdir(audio_dir)
+        return []
+
     def load_all(self):
         return {
             "transactions": self.load_transactions(),
             "users": self.load_users(),
             "locations": self.load_locations(),
             "mails": self.load_mails(),
-            "sms": self.load_sms()
+            "sms": self.load_sms(),
+            "audio": self.load_audio_files()
         }
